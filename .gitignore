@@ -1,0 +1,22 @@
+# Local runtime and configuration
+node_modules/
+.env
+.env.*
+.codex/
+.gemini/
+*.sqlite*
+*.log
+.sandbox/
+tmp/
+
+# Generated launcher, archives and project media
+FramePilot AI.exe
+*.zip
+FramePilot-Exports/
+exports/
+*.mp4
+*.webm
+*.wav
+*.mp3
+*.srt
+FramePilot-Plan*.json
