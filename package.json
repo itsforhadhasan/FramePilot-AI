@@ -1,0 +1,17 @@
+{
+  "name": "framepilot-ai",
+  "productName": "FramePilot AI",
+  "version": "0.2.1",
+  "private": true,
+  "description": "Windows motion studio with local MP4 export and separately approved AI text requests",
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test test.cjs desktop.test.cjs editor.test.cjs",
+    "doctor": "node doctor.cjs",
+    "build": "node build.cjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

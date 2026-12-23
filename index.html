@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; font-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FramePilot AI</title><link rel="icon" href="./logo.svg"><link rel="stylesheet" href="./studio.css"></head><body><main id="app">
+<header><div class="row grow" id="brand"><svg id="logo" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="#B6ACFF"/><path d="M7 7H26L22 13H13L7 22ZM7 25L14 15H21L14 25Z" fill="#17142d"/></svg><h1>FramePilot <em>AI</em></h1><div id="projectTop">SinodTech / Service reel</div></div><button class="tiny" id="connections" aria-haspopup="dialog" title="Sign in &amp; accounts">
+<span id="accountDot" aria-hidden="true"></span><span id="accountLabels"><strong id="accountTitle">Sign in &amp; accounts</strong><span id="accountEmail" hidden></span></span><span aria-hidden="true" class="accountCaret">⌄</span></button><label class="file tiny" style="display:inline-flex;border-style:solid;padding:6px 9px;flex-shrink:0">Open plan<input id="opener" type="file" aria-label="Open plan" accept=".json,application/json"></label><button class="tiny" id="savePlan"><i data-ic="download"></i>Save plan</button></header>
+<div id="accountNotice" popover="manual" hidden>
+<span class="accountTick" aria-hidden="true">✓</span>
+<div role="status" aria-live="polite" aria-atomic="true"><strong id="accountNoticeTitle"></strong><div id="accountNoticeBody"></div></div>
+<button class="flat tiny" id="dismissAccount" aria-label="Dismiss sign-in notification">×</button>
+</div>
+<div id="planStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog id="replaceBox" aria-labelledby="importTitle" aria-describedby="importText">
+<div class="tag">Open plan</div>
+<h2 id="importTitle">Replace this draft?</h2>
+<p id="importText"></p>
+<div class="row wrap"><button id="declineOpen" autofocus>Cancel</button><button class="bright" id="yesOpen">Open and review</button></div>
+</dialog>
+<nav id="steps" aria-label="Approval stages"></nav>
+<section id="work">
+<div id="left">
+<div class="space" id="toolbar"><h3 id="headline">Monitor</h3><div class="row"><button id="safe" aria-pressed="false"><i data-ic="safe"></i>Safe area</button><select id="ratio" aria-label="Frame ratio"><option>16:9</option><option>9:16</option><option>1:1</option></select></div></div>
+<div id="viewer"><canvas width="1280" height="720" id="screen" aria-label="Sample commercial motion preview"></canvas></div>
+<input aria-label="Seek preview" type="range" min="0" max="30" step=".01" value="0" id="seek">
+<div id="transport" class="space"><div class="row"><button id="back" class="flat" aria-label="Previous scene"><i data-ic="back"></i></button><button id="play" class="bright" aria-label="Play"><i data-ic="play"></i></button><button id="next" class="flat" aria-label="Next scene"><i data-ic="next"></i></button><span id="time"></span></div><small id="shot">01 / Hook</small></div>
+</div>
+<aside><div id="tabs"><button data-tab="briefP">Brief</button><button data-tab="sceneP">Scene</button><button data-tab="mediaP">Media</button><button data-tab="handoffP">AI prompt</button></div>
+<section id="briefP" class="panel">
+<div class="space"><h2>Project brief</h2><span class="tag">EN / বাংলা</span></div>
+<label><span>Brand</span><input id="brandName" value="SinodTech" maxlength="48"></label>
+<label><span>Video type</span><select id="kind"><option>Social reel</option><option>Motion graphics</option><option>Cinematic AI video</option><option>Product ad</option><option>Corporate video</option><option>Educational video</option></select></label>
+<label><span>Creative direction</span><textarea id="brief" rows="3" maxlength="2000" lang="bn">SinodTech-এর ডিজিটাল মার্কেটিং সেবার জন্য ৩০ সেকেন্ডের ভিডিও। শুরুতে প্রশ্ন, শেষে যোগাযোগের আহ্বান।</textarea></label>
+<div class="callout">Describe the audience, message and style. Use AI prompt to draft five scenes or edit them by hand.</div>
+<button id="fromBrief" class="bright">Draft scenes with AI →</button></section>
+<section id="sceneP" class="panel" hidden>
+<div class="space"><h2 id="sceneName"></h2><button id="lock" class="tiny">Lock</button></div>
+<label><span>On-screen text</span><textarea id="copy" rows="2" maxlength="150"></textarea></label>
+<label><span>Voiceover script</span><textarea id="narration" rows="2" maxlength="600"></textarea></label>
+<div class="pair"><label><span>Seconds</span><input id="duration" type="number" min="2" max="120" step=".5"></label><label><span>Motion</span><select id="style"><option>Orbit</option><option>Signal</option><option>Waves</option></select></label></div>
+<div class="row wrap"><button id="prevEdit" class="tiny">← Previous</button><button class="tiny" id="nextEdit">Next →</button></div>
+<div class="asset"><label class="file"><strong>Scene background</strong><small id="clipName">MP4 / WebM · optional</small><input id="footage" type="file" accept=".mp4,.webm,video/mp4,video/webm" aria-label="Import background video"></label><button id="dropClip" hidden aria-label="Remove background video">×</button></div>
+<small>Use a clip from Flow or your own footage. It fills this scene and loops silently if short.</small>
+</section>
+<section id="mediaP" class="panel" hidden>
+<div class="space"><h2>Local media</h2><span class="tag">Session only</span></div>
+<div id="uploads" style="display:grid;gap:8px"></div>
+<div class="fine" id="mediaNote">Choose files to audition your voice and captions. No automatic upload.</div>
+<button id="fit" hidden>Fit scenes to voice length</button>
+</section>
+<section id="handoffP" class="panel" hidden>
+<h2>Prepare a prompt</h2>
+<label><span>For</span><select id="target"><option>Codex</option><option>Antigravity</option><option>Google Flow</option><option>ElevenLabs</option><option>Google AI Studio</option><option>Gemini</option><option>ChatGPT</option></select></label>
+<div id="copyRow"><button id="clip" aria-describedby="copyStatus"><i data-ic="copy"></i>Copy prompt</button><span id="copyStatus" role="status" aria-live="polite" aria-atomic="true"></span></div>
+<label><span id="promptTitle">Project instructions</span><textarea id="prompt" readonly rows="7"></textarea></label>
+<button id="requestOpen" class="bright">Review AI request</button><a class="siteLink" id="manualOpen" target="_blank" rel="noopener noreferrer" hidden></a><small id="requestHelp">Review text before sending. Your files stay local.</small><button id="importScript">Paste AI scene draft</button>
+</section></aside>
+</section>
+<div id="timeline">
+<div class="space"><h3>Timeline</h3><div class="row"><small class="fine" id="count"></small><button class="tiny flat" id="scriptReview">Review script</button></div></div>
+<div id="tracks"><div class="lane" id="clips"></div><div id="vo" class="track" role="button" tabindex="0" aria-label="Voice track"></div><div id="cc" class="track" role="button" tabindex="0" aria-label="Captions track"></div><div id="needle"></div></div>
+</div>
+<div id="summary" hidden style="padding:12px 16px;display:grid;gap:9px"></div>
+<div id="notice" role="status" hidden></div>
+<div id="changeBox" hidden><label><span>Revision note · বাংলা / English</span><textarea id="changeText" rows="2" maxlength="1000" placeholder="Describe the change you want…"></textarea></label><div class="row" style="margin-top:8px"><button class="tiny" id="cancelNote">Cancel</button><button class="tiny bright" id="addNote">Save note</button></div></div>
+<footer><div class="grow" style="min-width:160px"><h3 id="stageTitle"></h3><small id="stageHelp"></small></div><div class="row"><button id="revisit">Request changes</button><button class="bright" id="approve">Approve brief</button></div></footer>
+<div id="note">FramePilot 0.2.1 · Approvals stay in this session. Save plan exports JSON with text, settings and file names. Reattach your media when reopening. MP4 export opens after all six reviews.</div>
+<dialog id="connectDialog" aria-labelledby="connectTitle">
+ <div class="space"><div><div class="tag">FramePilot AI &nbsp; / &nbsp; Accounts</div><h2 id="connectTitle">Sign in &amp; accounts</h2></div><button id="closeConnect" class="tiny">Close</button></div>
+ <p class="fine" id="bridgeInfo">Accounts are checked on this PC. Sign-in never sends your project.</p>
+ <div id="providers"></div>
+ <div id="bridgeStatus" role="status" hidden></div><button hidden id="stopRequest" class="tiny">Stop waiting</button>
+ <section id="manualFlow"><div class="space"><h3>Web tools</h3><small>Manual handoff</small></div>
+ <p class="fine">Open a service, sign in there and paste your text from AI prompt. FramePilot cannot see which email you use on these sites.</p>
+ <div id="webTools"></div></section>
+ <div id="sendBox" hidden>
+ <div class="space wrap"><h3 id="sendTitle">Review text</h3><span class="badge">No media attached</span></div>
+ <small>Fixed instruction included with your prompt</small>
+ <p id="fixed" class="fine"></p>
+ <label><span>Review or edit this one request</span><textarea id="draftSend" rows="6" maxlength="12000"></textarea></label>
+ <div class="row wrap"><button class="bright" id="sendOnce">Review &amp; send once</button><button id="manualCopy" class="tiny">Copy text</button><small id="textFeedback" role="status"></small></div>
+ <small>Sending text never approves tool actions, rendering or publication. A CLI may use your existing quota or billing.</small>
+ </div>
+
+ <div id="replyBox" hidden><h3 id="replyTitle">Response</h3><pre id="reply"></pre><button id="reviewReply" hidden>Review proposed scenes</button></div>
+ <p class="fine">No passwords or tokens are stored by FramePilot. Your CLI manages its own login. Closing this panel keeps that login.</p>
+</dialog>
+<dialog class="decision" id="authorize" aria-labelledby="authTitle">
+<div class="tag">Account approval</div><h2 id="authTitle"></h2><p id="authDetail"></p><pre id="authPayload"></pre>
+<div class="row wrap"><button id="authNo" autofocus>Cancel</button><button class="bright" id="authYes">Continue</button></div>
+</dialog>
+<dialog class="decision" id="proposalBox" aria-labelledby="proposalTitle">
+<div class="tag">Script review</div><h2 id="proposalTitle">Review five scenes</h2>
+<p>Paste the JSON from your AI response. Locked scenes, files and timing stay in place.</p>
+<textarea aria-label="AI scene draft" id="proposalData" rows="5" maxlength="24000" placeholder="Paste the JSON here"></textarea>
+<p role="status" id="proposalFeedback"></p><div id="sceneDiff"></div>
+<div class="row wrap"><button id="proposalNo" autofocus>Cancel</button><button id="proposalRead">Preview draft</button><button id="proposalYes" class="bright" disabled>Apply to draft</button></div>
+</dialog>
+<dialog class="decision" id="exportBox" aria-labelledby="exportTitle">
+<div class="tag">Local render &nbsp; / &nbsp; 30 fps</div><h2 id="exportTitle">Export MP4</h2>
+<p id="exportText" role="status"></p><progress max="100" id="exportBar" hidden></progress>
+<div class="row wrap"><button id="exportNo" autofocus>Cancel</button><button class="bright" id="exportYes">Render MP4</button></div>
+</dialog></main><script src="./bridge.js"></script><script src="./studio.js"></script><script src="./export.js"></script></body></html>
