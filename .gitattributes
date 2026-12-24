@@ -7,4 +7,4 @@
 *.cmd  linguist-language=Batchfile
 
 # The compact editor stylesheet is maintained as source.
-/studio.css -linguist-generated linguist-detectable
+studio.css linguist-generated=false linguist-detectable=true
