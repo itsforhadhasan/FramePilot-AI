@@ -1,50 +1,98 @@
 # FramePilot AI 0.2.1 · Windows x64
 
+FramePilot helps you make a short video on your Windows PC. Plan five scenes, add clips and a voiceover, then export an MP4. You can write your instructions in English or Bangla.
+
 ## Languages
 
-[v0.2.1-এর সোর্স কোড](https://github.com/itsforhadhasan/FramePilot-AI/tree/de2662baa9bd8d718328f5e5d7e31235a468201e) ও টেস্টের 141,292 বাইট ধরে এই হিসাব করা হয়েছে।
+These percentages are based on the size of the [source files and tests in v0.2.1](https://github.com/itsforhadhasan/FramePilot-AI/tree/de2662baa9bd8d718328f5e5d7e31235a468201e). Together, they take up 141,292 bytes.
 
-| ভাষা | শতাংশ | কোথায় ব্যবহার হয়েছে |
+| Language | Share | What it does |
 | --- | ---: | --- |
-| JavaScript | 78.11% | এডিটর, অ্যানিমেশন, Node.js সার্ভার ও টেস্ট |
-| CSS | 12.33% | এডিটরের লেআউট ও রঙ |
-| HTML | 8.24% | এডিটরের প্যানেল ও কন্ট্রোল |
-| C# | 1.17% | Windows লঞ্চার |
-| Batchfile | 0.15% | `Start FramePilot.cmd` দিয়ে অ্যাপ চালু করা |
+| JavaScript | 78.11% | Runs the editor, animations, local Node.js server and tests |
+| CSS | 12.33% | Sets the layout and colors |
+| HTML | 8.24% | Defines the panels, buttons and other controls |
+| C# | 1.17% | Starts the app from the Windows launcher |
+| Batchfile | 0.15% | Starts the app when you open `Start FramePilot.cmd` |
 
-## শুরু করার নিয়ম
+## What you need
 
-১. পুরো ফোল্ডার একসঙ্গে রাখো। ZIP থেকে ব্যবহার করলে আগে Extract All করো। **Start FramePilot.cmd** দিয়ে চালু করো। এডিটর নিজে থেকে না খুললে কমান্ড উইন্ডোর লোকাল লিংকটি খোলো। কাজ শেষ হওয়া পর্যন্ত ওই উইন্ডো খোলা রাখো। Windows কোনো নিরাপত্তা সতর্কতা দেখালে সেটিংস বদলাবে না। শুধু index.html থেকে CLI আর MP4 চালানো যায় না।
+- A 64-bit Windows PC
+- Node.js 22.12 or later
+- Microsoft Edge or Google Chrome
+- FFmpeg with H.264 and AAC support. Add FFmpeg to your Windows `PATH` so the app can find it.
 
-২. অ্যাপ চালু হলে এই পিসির Codex ও Antigravity সাইন ইন যাচাই হয়। সফল হলে কিছুক্ষণ **Signed in** পপআপ দেখাবে। ওপরের অ্যাকাউন্ট বোতামে ক্লিক করলে প্রতিটি সংযুক্ত সেবার ইমেইল দেখতে পাবে। অন্য অ্যাকাউন্টে গেলে **Recheck** চাপো। সেবাটি ইমেইল না জানালে **Email unavailable** দেখাবে। পপআপ সরে গেলেও অ্যাকাউন্টের তালিকায় ইমেইল থাকবে। অ্যাপ বন্ধ করলে ইমেইল আলাদা ফাইলে রাখা হয় না।
+You can run FramePilot on your PC without a hosting service or an `npm install` step.
 
-- **Codex** এর জন্য **Sign in with ChatGPT** বেছে নাও। ChatGPT যে অপশন দেখায়, তার মধ্যে নিজের Google, Microsoft, Apple বা ইমেইল ও পাসওয়ার্ড ব্যবহার করো।
-- **Antigravity** এর জন্য **Sign in with Google** চাপো। অনুমতি দিলে কম্পিউটারে থাকা agy CLI ব্রাউজারে সাইন ইন শুরু করবে। শেষে **Recheck** চাপো। সাইন ইন করা থাকলেও plan এবং strict যাচাই না হওয়া পর্যন্ত প্রম্পট আটকে থাকবে।
-- **Google Flow, ElevenLabs, Gemini, Google AI Studio ও ChatGPT ওয়েব** খুলে নিজে সাইন ইন করো। Web tools অ্যাপে অ্যাকাউন্টের নিয়ন্ত্রণ দেয় না। AI prompt থেকে সঠিক সেবাটি বেছে Copy prompt করে সাইটে পেস্ট করো। কপি আটকে গেলে Ctrl+C চাপো।
+## Open FramePilot
 
-শুধু সেবাদাতার অফিসিয়াল পেজে লগইন করো। FramePilot-এ পাসওয়ার্ড, লগইন কোড বা API key লিখবে না। সংযোগ থাকা আর AI-কে প্রম্পট পাঠানোর অনুমতি আলাদা। CLI অ্যাকাউন্টের কোটা বা খরচ প্রযোজ্য হতে পারে।
+1. If you downloaded a ZIP file, right-click it and select **Extract All**. Keep the files together in one folder.
+2. Double-click **Start FramePilot.cmd**. Keep the command window open while you work.
+3. If the editor does not open, copy the local link from the command window into your browser.
 
-## প্রথম ভিডিও
+Opening `index.html` directly leaves MP4 export and direct AI requests unavailable. If Windows shows a security warning, keep your security settings in place.
 
-1. **Brief** থেকে নমুনা ব্র্যান্ড, নির্দেশনা ও অনুপাত বদলাও। বাংলা বা ইংরেজিতে লেখো। **Approve brief** চাপলে প্রথম ধাপ শেষ হবে।
-2. **Draft scenes with AI** বা **AI prompt** থেকে Codex / Antigravity বেছে **Review AI request** চাপো। দরকার হলে **Check status** চাপো। লেখা দেখে **Review & send once** চাপলে শেষবার পুরো লেখা দেখাবে। **Send text once** ছাড়া প্রম্পট যাবে না।
-3. **Review proposed scenes** থেকে পাঁচটি দৃশ্য মিলিয়ে দেখো। ওয়েবসাইটের উত্তর হলে **Paste AI scene draft** থেকে শুধু JSON array পেস্ট করে **Preview draft** চাপো। **Apply to draft** দিলে শুধু আনলক করা দৃশ্য বদলাবে। ছোটখাটো পরিবর্তন **Scene** থেকে সরাসরি করা যায়।
-4. Flow-তে প্রতিটি দৃশ্যের আলাদা প্রম্পট ব্যবহার করা যায়। ডাউনলোড করা ক্লিপ **Scene → Scene background** থেকে যোগ করো। দৃশ্য পূর্ণ করতে ক্লিপটি মাঝখান থেকে ক্রপ হয়, ছোট হলে বারবার চলে। ক্লিপের অডিও বন্ধ থাকে।
-5. ElevenLabs বেছে নিলে শুধু ভয়েসওভারের লেখা পাবে। অডিও, UTF-8 SRT, নিজের ফন্ট আর লোগো **Media** থেকে যোগ করো। বাংলা ফন্টে বাংলা অক্ষর থাকা জরুরি। প্রিভিউ দেখে প্রয়োজনমতো টাইমিং ঠিক করো।
-6. Brief, Script, Scenes, Media, Motion এবং Export আলাদা করে দেখে অনুমোদন দাও। **Export MP4 → Render MP4** চাপলে কম্পিউটারের Documents/Codex/FramePilot-Exports ফোল্ডারে ভিডিও সেভ হবে। শেষ না হওয়া পর্যন্ত উইন্ডো খোলা রাখো। Safe area শুধু প্রিভিউতে দেখা যায়।
+## Connect an AI tool
 
-**Save plan** দিয়ে JSON রেখে দাও। এতে লেখাগুলো, সেটিংস ও ফাইলের নাম থাকে। ফাইলগুলো আলাদা রাখতে হবে। Open plan দিয়ে খোলার সময় আগের খসড়া বদলের জন্য সম্মতি লাগবে। আবার মিডিয়া যোগ করো আর প্রতিটি ধাপ পর্যালোচনা করো। কোনো ধাপ থেকেই ভিডিও নিজে থেকে পোস্ট হয় না।
+When you open FramePilot, it checks whether you are signed in to Codex and Antigravity on your PC. A **Signed in** message appears briefly. Click the account button at the top to see your connected accounts. If you switch accounts, click **Recheck**.
 
-## Technical notes
+- **Codex** — Choose **Sign in with ChatGPT**. Use any sign-in option shown on the official ChatGPT page.
+- **Antigravity** — Choose **Sign in with Google**. After you confirm, the installed Antigravity tool opens the sign-in page. Finish signing in, then click **Recheck**.
+- **Google Flow, ElevenLabs, Gemini, Google AI Studio or ChatGPT on the web** — Sign in on the official website. In FramePilot, open **AI prompt**, choose the service and click **Copy prompt**. Paste the text into the website. If the browser blocks copying, press **Ctrl+C** while the text is selected.
 
-Windows x64 with Node.js 22.12 or newer, Edge or Chrome, and FFmpeg with H.264 and AAC on PATH. The recommended launcher is Start FramePilot.cmd. It starts the local editor with the Node installation in Program Files or on PATH. The optional unsigned EXE may fail on Windows systems with application controls. Keep the whole extracted folder together. No npm install or hosted service is required. The local server uses a random loopback port and stops after 20 minutes without activity. Closing the editor discards unsaved work.
+**Keep your account details private.** Enter passwords and login codes only on the official sign-in page. Never paste them or an API key into FramePilot.
 
-FramePilot reads the signed-in ChatGPT email from the local [Codex account API](https://learn.chatgpt.com/docs/app-server) without requesting a token refresh. For Antigravity it displays the email when reported by the installed CLI. The address is shown in the local interface and excluded from saved project files, prompts and video. Web-only sessions are not inspected.
+Signing in does not send a prompt. You review each request before it goes out. Your provider may charge for a request or count it toward your plan’s limit.
 
-A provider CLI manages its own credentials. The app runs local status commands, displays normalized results and never asks for credentials. It starts an official browser login only after confirmation. A website session may be separate from a CLI login. See [Codex authentication](https://developers.openai.com/codex/auth/) and [Antigravity installation](https://antigravity.google/docs/install/).
+## Make your first video
 
-Direct requests are text-only. The server holds one reviewed request for up to three minutes. A new review invalidates the previous ticket. Codex uses ephemeral read-only execution. Antigravity is launched with explicit plan and strict settings. An unverifiable initialization blocks sending, including when the CLI omits a required field. CLI warnings, reported tool activity, incomplete output or denied actions require review. See [Antigravity headless mode](https://antigravity.google/docs/cli/headless/). Stop waiting cannot retract text already sent. If direct sending is unavailable, copy your prompt to the official app and review any actions separately.
+1. **Write a brief.** Open **Brief**. Replace the sample brand and instructions, choose a video shape and click **Approve brief**.
+2. **Draft the scenes.** Open **Draft scenes with AI** or **AI prompt**. Choose Codex or Antigravity and click **Review AI request**. Use **Check status** if needed. Click **Review & send once** to read the full prompt. FramePilot sends it only when you click **Send text once**.
+3. **Review the five scenes.** If you used a website, open **Paste AI scene draft**. Paste only the list of scenes in JSON format, from the opening `[` to the closing `]`. Click **Preview draft**. Under **Review proposed scenes**, click **Apply to draft** to update unlocked scenes. You can also edit each one in **Scene**.
+4. **Add video clips.** You can use a separate Google Flow prompt for each scene. Download each clip and add it under **Scene → Scene background**. FramePilot crops the center of the clip to fill the frame. Short clips repeat. The clip’s own audio stays muted.
+5. **Add your voiceover and captions.** The ElevenLabs option copies only the narration text. Create the voiceover on ElevenLabs, then add the audio under **Media**. You can also add an SRT subtitle file saved as UTF-8, a font and a logo. For Bangla text, choose a font that supports Bangla letters.
+6. **Check the timing.** Play the preview and adjust each scene. Review and approve **Brief**, **Script**, **Scenes**, **Media**, **Motion** and **Export** separately.
+7. **Save the video.** Click **Export MP4**, then **Render MP4**. Keep the window open until the export finishes. Look for the video in `Documents/Codex/FramePilot-Exports`.
 
-The current timeline has five scenes, each 2–120 seconds. Output is 30 fps H.264 in 1920×1080, 1080×1920 or 1080×1080, with optional AAC voice. Captions are burned in. Browser support determines accepted video, font and audio formats. Video generation on third-party sites, account creation, publishing and payment remain manual.
+FramePilot saves the video on your PC. You decide where and when to post it.
 
-Run `node server.cjs --verify` for a startup check, `node doctor.cjs` for local CLI version checks and `npm test` for offline tests. The media tests require FFmpeg and FFprobe. The tests use mock sign-ins and synthetic media. Rebuild the launcher with `node build.cjs` on Windows with the .NET Framework x64 compiler.
+## Save your work and come back later
+
+Click **Save plan** before closing the editor. The JSON file stores your text, settings and file names. Keep the original media files separately.
+
+To continue, click **Open plan** and choose the JSON file. Confirm that you want to replace the current draft. Add the media files again and review each step.
+
+## Video settings
+
+- **Length** — Five scenes, each 2 to 120 seconds long.
+- **Size** — Landscape (1920 × 1080), portrait (1080 × 1920) or square (1080 × 1080).
+- **Format** — MP4 with H.264 video at 30 frames per second and optional AAC audio.
+- **Captions** — Captions become part of the video. The safe area guides appear only in the preview.
+
+Your browser determines which video, audio and font files you can open.
+
+## How direct AI requests work
+
+FramePilot sends text only. It keeps one reviewed request ready for up to three minutes. Reviewing a new request cancels the previous approval. **Stop waiting** cannot take back text you already sent.
+
+Codex runs in a temporary, read-only session. FramePilot checks that Antigravity uses `plan` mode and `strict` permissions. If it cannot confirm both settings, it blocks the request. Review any warnings, tool activity, blocked actions or incomplete replies. If direct sending is unavailable, copy the prompt into the official app and review any actions there.
+
+Each service manages its own sign-in. Signing in on a website may leave the command-line tool (CLI) signed out. FramePilot checks the local [Codex account](https://learn.chatgpt.com/docs/app-server) without renewing your sign-in. It shows the Antigravity email only if the CLI provides it. Otherwise, you may see **Email unavailable**.
+
+FramePilot does not read browser sign-ins. Your account email stays out of saved plans, prompts and videos. FramePilot does not save it in a separate file.
+
+For setup help, see [Codex sign-in](https://developers.openai.com/codex/auth/), [Antigravity installation](https://antigravity.google/docs/install/) and [Antigravity headless mode](https://antigravity.google/docs/cli/headless/).
+
+## Developer notes
+
+The launcher looks for Node.js in Program Files or on your Windows `PATH`. Some Windows systems block the optional unsigned EXE. Use **Start FramePilot.cmd** to start the editor.
+
+The server runs only on your PC. It chooses a local port at startup and stops after 20 minutes of inactivity. Closing the editor discards unsaved changes.
+
+Run these commands from the project folder.
+
+| Command | What it does |
+| --- | --- |
+| `node server.cjs --verify` | Checks that the editor can start |
+| `node doctor.cjs` | Checks the installed versions of the command-line tools |
+| `npm test` | Runs offline tests with sample media and simulated sign-ins. Media tests need FFmpeg and FFprobe. |
+| `node build.cjs` | Rebuilds the Windows launcher. This needs the .NET Framework x64 compiler. |
