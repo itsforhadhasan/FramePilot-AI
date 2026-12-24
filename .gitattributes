@@ -1,0 +1,7 @@
+# Source languages for the browser editor, Node.js services and Windows launchers.
+*.js   linguist-language=JavaScript
+*.cjs  linguist-language=JavaScript
+*.css  linguist-language=CSS
+*.html linguist-language=HTML
+*.cs   linguist-language=C#
+*.cmd  linguist-language=Batchfile
